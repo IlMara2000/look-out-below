@@ -1,0 +1,3 @@
+[submodule "flight-game"]
+	path = flight-game
+	url = https://github.com/IlMara2000/flight-game.git

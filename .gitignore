@@ -6,3 +6,6 @@ dist
 !.dev.vars.example
 .DS_Store
 *.log
+
+# flight-game is a git submodule; its files are not tracked in the root repo
+flight-game/
