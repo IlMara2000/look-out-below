@@ -108,7 +108,8 @@ export function GameStage({ character, best, autostart }: { character: Character
     setResult(null)
     setCount(3)
     setPhase('countdown')
-    wrapRef.current?.focus()
+    // Keep the page where the player left it: plain focus() scrolls the score bar off screen.
+    wrapRef.current?.focus({ preventScroll: true })
   }, [])
 
   const pause = useCallback(() => {
@@ -125,7 +126,7 @@ export function GameStage({ character, best, autostart }: { character: Character
     if (!g || phaseRef.current !== 'paused') return
     g.running = true
     setPhase('playing')
-    wrapRef.current?.focus()
+    wrapRef.current?.focus({ preventScroll: true })
   }, [])
 
   // Countdown, then go.

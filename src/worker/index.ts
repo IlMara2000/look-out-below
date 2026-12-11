@@ -37,18 +37,26 @@ app.post('/api/press-request', async (c) => {
 app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404))
 
 const SPA_ROUTES = new Set(['/', '/play', '/tutorial', '/characters', '/press', '/devlog', '/styleguide'])
+// Keep in sync with `devlog.posts` in src/content.ts: an unknown slug is a 404, not a page.
+const DEVLOG_SLUGS = new Set(['shadows-first', 'drawing-forty-people', 'browser-demo', 'sixty-frames-of-panic'])
+
 function isSpaRoute(path: string): boolean {
   if (SPA_ROUTES.has(path)) return true
-  // /devlog/:slug
-  if (/^\/devlog\/[^/]+$/.test(path)) return true
-  return false
+  const slug = /^\/devlog\/([^/]+)$/.exec(path)
+  return !!slug && DEVLOG_SLUGS.has(slug[1])
 }
 
 app.all('*', async (c) => {
   const path = new URL(c.req.url).pathname
-  if (isSpaRoute(path)) {
-    const indexUrl = new URL('/index.html', c.req.url).toString()
-    return c.env.ASSETS.fetch(new Request(indexUrl))
+  const shell = () => c.env.ASSETS.fetch(new Request(new URL('/index.html', c.req.url).toString()))
+  if (isSpaRoute(path)) return shell()
+  // A page nobody wrote: show the site's own 404, with a real 404 status.
+  // Only a browser asking for a document gets the app shell: scripts, styles
+  // and images fall through to the assets, so a missing one answers 404 too.
+  const wantsHtml = (c.req.header('accept') ?? '').includes('text/html')
+  if (wantsHtml && !/\.[a-z0-9]+$/i.test(path)) {
+    const res = await shell()
+    return new Response(res.body, { status: 404, headers: res.headers })
   }
   return c.env.ASSETS.fetch(c.req.raw)
 })
