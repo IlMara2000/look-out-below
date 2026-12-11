@@ -138,6 +138,16 @@ export function Home() {
       </Container>
 
       <Container className="mt-24">
+        <div className="rounded-[var(--radius-frame)] border-[3px] border-ink bg-ink px-6 py-10 text-white md:px-10">
+          <h2 className="font-display text-[2.5rem] leading-none font-black md:text-[3.5rem]">{home.storyTitle}</h2>
+          <p className="mt-4 max-w-2xl text-white/80">{home.storyBody}</p>
+          <ButtonLink to="/play?start=1" variant="paper" size="lg" className="mt-6">
+            {home.storyCta}
+          </ButtonLink>
+        </div>
+      </Container>
+
+      <Container className="mt-24">
         <div className="flex flex-col gap-8 rounded-[var(--radius-frame)] border-[3px] border-ink bg-paper p-6 md:flex-row md:items-center md:p-10">
           <div className="md:w-[38%]">
             <SectionTitle>{home.galleryTitle}</SectionTitle>

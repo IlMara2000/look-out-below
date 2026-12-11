@@ -7,9 +7,9 @@ import { read, subscribe, write } from './storage'
 const KEY = 'look-out-below:v1'
 
 export type Run = { score: number; at: string; character: string; dodged: number; caught: number }
-export type Save = { best: number; runs: Run[]; character: string; plays: number }
+export type Save = { best: number; runs: Run[]; character: string; plays: number; fragments: number }
 
-const EMPTY: Save = { best: 0, runs: [], character: 'pip', plays: 0 }
+const EMPTY: Save = { best: 0, runs: [], character: 'pip', plays: 0, fragments: 0 }
 
 let cache: { raw: string; value: Save } | null = null
 
@@ -22,6 +22,7 @@ function snapshot(): Save {
     runs: Array.isArray(value.runs) ? value.runs.slice(0, 10) : [],
     character: typeof value.character === 'string' ? value.character : 'pip',
     plays: Number.isFinite(value.plays) ? value.plays : 0,
+    fragments: Number.isFinite(value.fragments) ? value.fragments : 0,
   }
   cache = { raw, value: safe }
   return safe
@@ -36,7 +37,7 @@ export function recordRun(run: Omit<Run, 'at'>): { isBest: boolean; best: number
   const isBest = run.score > save.best
   const best = Math.max(save.best, run.score)
   const unlocked = characters.filter((c) => c.unlockAt > save.best && c.unlockAt <= best)
-  write(KEY, { ...save, best, plays: save.plays + 1, runs: [{ ...run, at: new Date().toISOString() }, ...save.runs].slice(0, 10) })
+  write(KEY, { ...save, best, plays: save.plays + 1, fragments: save.fragments + run.caught, runs: [{ ...run, at: new Date().toISOString() }, ...save.runs].slice(0, 10) })
   return { isBest, best, unlocked }
 }
 
@@ -45,7 +46,7 @@ export function selectCharacter(id: string) {
 }
 
 export function clearScores() {
-  write(KEY, { ...EMPTY, character: snapshot().character })
+  write(KEY, { ...EMPTY, character: snapshot().character, fragments: 0 })
 }
 
 export function isUnlocked(c: Character, best: number) {

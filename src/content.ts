@@ -16,8 +16,8 @@ export const IMAGES = {
 export const brand = {
   name: 'Look Out Below',
   studio: 'Small Umbrella Games',
-  tagline: 'You are very small, fairly quick, and standing directly underneath a clumsy sky.',
-  short: 'A tiny hand-drawn game about dodging whatever falls next.',
+  tagline: 'The city is sinking. You are the courier with the last archive.',
+  short: 'A hand-drawn descent through a city that is falling apart.',
   releaseLine: 'Out next spring on desktop and in your browser',
   footerCredit: 'Drawn by hand at Small Umbrella Games',
   footerFont: 'The title font is Londrina Solid',
@@ -44,9 +44,12 @@ export const footerLinks = [
 export const crowdChatter = ['uh oh', 'hm?', 'is it raining', 'duck!', 'not again', 'piano?']
 
 export const home = {
-  start: 'Start',
-  tutorial: 'Tutorial',
-  bestLabel: 'Your best',
+  start: 'Start descent',
+  tutorial: 'How to descend',
+  bestLabel: 'Deepest',
+  storyTitle: 'A city is sinking',
+  storyBody: 'You are the courier with the last archive. Descend through the streets, dodge the debris, recover archive fragments, and reach the core before the city disappears. Your progress stays in this browser.',
+  storyCta: 'Descend now',
   features: [
     {
       title: 'Watch the shadows',
@@ -57,8 +60,8 @@ export const home = {
       body: 'Left and right. That is the whole control scheme. It still gets very busy around minute two.',
     },
     {
-      title: 'Forty tiny people',
-      body: 'Every run you meet someone new. Some carry umbrellas, one carries a ladder. Nobody knows why.',
+      title: 'Survivors in the crowd',
+      body: 'Every descent you meet someone new. Some carry umbrellas, one carries a ladder. They are the city you are trying to save.',
     },
   ],
   galleryTitle: 'Meet the crowd',
@@ -82,28 +85,28 @@ export const fallers: Array<{ kind: FallerKind; name: string; note: string; poin
 
 export const play = {
   title: 'Play',
-  intro: 'Dodge what falls, catch the lucky buttons, keep all three hats on.',
+  intro: 'Descend through the sinking city. Dodge the debris, recover archive fragments, keep all three hats.',
   controlsKeys: 'Arrow keys or A and D to move. Space or P to pause.',
   controlsTouch: 'Drag on the square, or hold the arrow buttons.',
-  ready: 'Ready when you are',
-  readyBody: 'The sky is already wobbling.',
-  start: 'Start run',
+  ready: 'Ready to descend',
+  readyBody: 'The city is already falling.',
+  start: 'Start descent',
   resume: 'Resume',
   restart: 'Restart',
   paused: 'Paused',
   pausedBody: 'The sky is holding its breath.',
   over: 'Bonk.',
   overBody: (score: number, best: number, isBest: boolean) =>
-    isBest ? `New best: ${score}. The crowd is quietly impressed.` : `You scored ${score}. Your best is ${best}.`,
-  again: 'Play again',
-  history: 'Recent runs',
-  historyEmpty: 'No runs yet. Your scores stay in this browser.',
-  clear: 'Clear scores',
-  cleared: 'Scores cleared',
+    isBest ? `New deepest: ${score}. The crowd is quietly impressed.` : `You reached ${score}. Your deepest is ${best}.`,
+  again: 'Descend again',
+  history: 'Recent descents',
+  historyEmpty: 'No descents yet. Your progress stays in this browser.',
+  clear: 'Clear progress',
+  cleared: 'Progress cleared',
   playingAs: 'Playing as',
   change: 'Change',
-  score: 'Score',
-  best: 'Best',
+  score: 'Depth',
+  best: 'Deepest',
   hats: 'Hats',
   left: 'Move left',
   right: 'Move right',
@@ -112,7 +115,7 @@ export const play = {
 
 export const tutorial = {
   title: 'How to play',
-  intro: 'Four things to know before the sky starts dropping things on you.',
+  intro: 'Four things to know before the city starts dropping things on you.',
   steps: [
     {
       title: 'Find yourself',
@@ -127,15 +130,15 @@ export const tutorial = {
       scene: 'shadow',
     },
     {
-      title: 'Catch lucky buttons',
-      body: 'Buttons twinkle on the way down. Stand under one to catch it for ten points. They are worth the risk, mostly.',
+      title: 'Catch archive fragments',
+      body: 'Buttons twinkle on the way down. Stand under one to recover ten points of the archive. They are worth the risk, mostly.',
       tip: 'Buttons never hurt.',
       scene: 'coin',
     },
     {
       title: 'Keep your hats',
       body: 'You start with three hats. Each bonk knocks one off. Lose all three and the run ends. Score more to unlock new characters.',
-      tip: 'Your scores stay in this browser.',
+      tip: 'Your progress stays in this browser.',
       scene: 'hats',
     },
   ],
@@ -178,14 +181,14 @@ export const characters: Character[] = [
 
 export const charactersPage = {
   title: 'Characters',
-  intro: 'Eight small people, one big sky. New characters step out of the crowd as your best score climbs.',
+  intro: 'Eight survivors of a sinking city. New characters step out of the crowd as your deepest descent climbs.',
   filters: [
     { id: 'all', label: 'Everyone' },
     { id: 'unlocked', label: 'Unlocked' },
     { id: 'locked', label: 'Still shy' },
   ],
-  empty: 'Nobody here yet. Play a run to coax someone out of the crowd.',
-  emptyCta: 'Play a run',
+  empty: 'Nobody here yet. Descend once to coax someone out of the crowd.',
+  emptyCta: 'Descend now',
   lockedLabel: (n: number) => `Best score ${n} to unlock`,
   select: 'Play as this character',
   selected: 'Selected',
@@ -206,7 +209,7 @@ export type DevlogPost = {
 
 export const devlog: { title: string; intro: string; all: string; empty: string; back: string; readMore: string; posts: DevlogPost[] } = {
   title: 'Devlog',
-  intro: 'Notes from a very small studio making a very small game about very large falling things.',
+  intro: 'Notes from a very small studio making a game about a sinking city and very large falling things.',
   all: 'All posts',
   empty: 'No posts with that tag yet.',
   back: 'All posts',
@@ -273,7 +276,7 @@ export const devlog: { title: string; intro: string; all: string; empty: string;
 
 export const press = {
   title: 'Press kit',
-  intro: 'Everything you need to write about Look Out Below. Use any of it, no need to ask.',
+  intro: 'Everything you need to write about Look Out Below, a descent through a sinking city. Use any of it, no need to ask.',
   factsTitle: 'Fact sheet',
   facts: [
     { k: 'Developer', v: 'Small Umbrella Games' },
@@ -285,8 +288,8 @@ export const press = {
   ],
   descriptionTitle: 'Description',
   description: [
-    'Look Out Below is a small, hand-drawn game about standing in a town square while the sky drops things on you. Teacups, flower pots, anvils, the occasional piano. Every object casts a shadow before it lands; your job is to not be inside it.',
-    'Runs last a minute or two. Scores climb, the sky gets clumsier, and forty tiny people with strong opinions slowly come out of the crowd to join you.',
+    'Look Out Below is a small, hand-drawn game about descending through a sinking city while the sky drops debris on you. Teacups, flower pots, anvils, the occasional piano. Every object casts a shadow before it lands; your job is to not be inside it.',
+    'Runs last a minute or two. Your descent goes deeper, the sky gets clumsier, and survivors with strong opinions slowly come out of the crowd to join you.',
   ],
   featuresTitle: 'Features',
   features: [
@@ -294,7 +297,7 @@ export const press = {
     'Shadows that warn you how big and how soon',
     'Eight characters to unlock, each with a hat and a habit',
     'Hand-drawn line art that gently redraws itself',
-    'Scores that stay on your device, no account needed',
+    'Progress that stays on your device, no account needed',
   ],
   mediaTitle: 'Images',
   mediaNote: 'Sketch-style key art and screenshots. Right-click to save, or use the download link.',
@@ -342,7 +345,7 @@ export const press = {
 
 export const notFound = {
   title: 'Nothing landed here',
-  body: 'This page fell somewhere else. Probably on a pigeon.',
+  body: 'This page fell somewhere else. Probably into the crater.',
   home: 'Back to the square',
-  play: 'Play instead',
+  play: 'Descend instead',
 }
