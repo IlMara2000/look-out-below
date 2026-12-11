@@ -1,5 +1,7 @@
 import { Hono } from 'hono'
 
+import { devlog } from '../content'
+
 // The Worker in front of the static site. The game itself runs entirely in
 // the browser (scores live in localStorage). The press-key form posts here;
 // wire it to your inbox, a D1 table or a key-distribution service.
@@ -37,8 +39,8 @@ app.post('/api/press-request', async (c) => {
 app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404))
 
 const SPA_ROUTES = new Set(['/', '/play', '/tutorial', '/characters', '/press', '/devlog', '/styleguide'])
-// Keep in sync with `devlog.posts` in src/content.ts: an unknown slug is a 404, not a page.
-const DEVLOG_SLUGS = new Set(['shadows-first', 'drawing-forty-people', 'browser-demo', 'sixty-frames-of-panic'])
+// Read from the same list the pages render: an unknown slug is a 404, not a page.
+const DEVLOG_SLUGS = new Set(devlog.posts.map((post) => post.slug))
 
 function isSpaRoute(path: string): boolean {
   if (SPA_ROUTES.has(path)) return true
