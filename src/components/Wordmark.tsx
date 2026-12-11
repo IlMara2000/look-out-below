@@ -25,20 +25,29 @@ export function Wordmark({ className, as: As = 'h1', follow = true }: { classNam
     const el = ref.current
     if (!el || !follow || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let frame = 0
-    const onMove = (e: PointerEvent) => {
+    const lookAt = (clientX: number, clientY: number) => {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
         const r = el.getBoundingClientRect()
-        const dx = (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2)
-        const dy = (e.clientY - (r.top + r.height * 0.2)) / (window.innerHeight / 2)
+        const dx = (clientX - (r.left + r.width / 2)) / (window.innerWidth / 2)
+        const dy = (clientY - (r.top + r.height * 0.2)) / (window.innerHeight / 2)
         el.style.setProperty('--look-x', String(Math.max(-1, Math.min(1, dx))))
         el.style.setProperty('--look-y', String(Math.max(-1, Math.min(0.6, dy))))
       })
     }
-    window.addEventListener('pointermove', onMove)
+    const onPointer = (e: PointerEvent) => lookAt(e.clientX, e.clientY)
+    const onTouch = (e: TouchEvent) => {
+      const touch = e.touches[0] ?? e.changedTouches[0]
+      if (touch) lookAt(touch.clientX, touch.clientY)
+    }
+    window.addEventListener('pointermove', onPointer)
+    window.addEventListener('touchmove', onTouch, { passive: true })
+    window.addEventListener('touchstart', onTouch, { passive: true })
     return () => {
       cancelAnimationFrame(frame)
-      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointermove', onPointer)
+      window.removeEventListener('touchmove', onTouch)
+      window.removeEventListener('touchstart', onTouch)
     }
   }, [follow])
   return (
@@ -57,16 +66,36 @@ export function Wordmark({ className, as: As = 'h1', follow = true }: { classNam
   )
 }
 
-/** Small horizontal mark for the header: two eyes and the name. */
+/*
+  The mark: a teacup on its way down, and two eyes looking straight up at it. That is the
+  whole game in one drawing, so it works at 16 px next to a browser tab and at 200 px on a
+  poster. Same shapes as the game: ink outline, paper fill, round joints.
+*/
+export function LogoMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 40 40" className={cx('block text-ink', className)} aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M10 5.6h20c0 8.2-4.6 12.8-10 12.8S10 13.8 10 5.6Z" fill="#fff" />
+        <path d="M30 9.2c4.3 0 4.3 6.4 0 6.4" />
+        <path d="M7 20.6h26" />
+      </g>
+      <g fill="#fff" stroke="currentColor" strokeWidth="2.4">
+        <circle cx="14.3" cy="32.8" r="5.1" />
+        <circle cx="25.7" cy="32.8" r="5.1" />
+      </g>
+      <g fill="currentColor">
+        <circle cx="14.3" cy="31.5" r="1.7" />
+        <circle cx="25.7" cy="31.5" r="1.7" />
+      </g>
+    </svg>
+  )
+}
+
+/** The header lockup: the mark and the name. */
 export function Logo({ className }: { className?: string }) {
   return (
-    <span className={cx('inline-flex items-center gap-2', className)}>
-      <svg viewBox="0 0 32 20" className="h-6 w-auto text-ink" aria-hidden="true">
-        <circle cx="9" cy="10" r="7.5" fill="#fff" stroke="currentColor" strokeWidth="3" />
-        <circle cx="23" cy="10" r="7.5" fill="#fff" stroke="currentColor" strokeWidth="3" />
-        <circle cx="9" cy="6.5" r="2.8" fill="currentColor" />
-        <circle cx="23" cy="6.5" r="2.8" fill="currentColor" />
-      </svg>
+    <span className={cx('inline-flex items-center gap-2.5', className)}>
+      <LogoMark className="h-[34px] w-[34px] shrink-0" />
       <span className="font-display text-[1.375rem] leading-none font-black">Look Out Below</span>
     </span>
   )
