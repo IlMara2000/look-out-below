@@ -19,7 +19,7 @@ export function Header() {
   return (
     <header className="relative z-30">
       <Container className="flex h-[72px] items-center justify-between gap-4">
-        <Link to="/" className="round -mx-2 inline-flex h-11 items-center rounded-full px-2 transition-transform touch-manipulation active:scale-[0.96]" aria-label="Look Out Below, home">
+        <Link to="/" className="round -mx-2 inline-flex h-11 items-center rounded-full px-2" aria-label="Look Out Below, home">
           <Logo />
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
