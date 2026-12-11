@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 
-import { devlog, footerLinks, nav } from '../content'
+import { devlog, footerLinks, nav } from '../content.ts'
 
 // The Worker in front of the static site. The game itself runs entirely in
 // the browser (scores live in localStorage). The press-key form posts here;
@@ -39,9 +39,9 @@ app.post('/api/press-request', async (c) => {
 app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404))
 
 // Read from the same links the site renders, so a new page is in this set too.
-const SPA_ROUTES = new Set<string>(['/', ...nav.map((link) => link.to), ...footerLinks.map((link) => link.to)])
+export const SPA_ROUTES = new Set<string>(['/', ...nav.map((link) => link.to), ...footerLinks.map((link) => link.to)])
 // Read from the same list the pages render: an unknown slug is a 404, not a page.
-const DEVLOG_SLUGS = new Set(devlog.posts.map((post) => post.slug))
+export const DEVLOG_SLUGS = new Set(devlog.posts.map((post) => post.slug))
 
 function isSpaRoute(path: string): boolean {
   if (SPA_ROUTES.has(path)) return true
