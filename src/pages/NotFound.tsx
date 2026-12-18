@@ -5,7 +5,7 @@ import { notFound } from '../content'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function NotFound() {
-  useDocumentTitle('Not found')
+  useDocumentTitle(notFound.title)
   return (
     <Container>
       <Frame className="flex min-h-[520px] flex-col items-center justify-center px-6 py-16 text-center">

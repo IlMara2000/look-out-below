@@ -25,9 +25,6 @@ export function DevlogIndex() {
             {t === 'All' ? devlog.all : t}
           </Chip>
         ))}
-        <Chip disabled title="Coming soon">
-          Audio
-        </Chip>
       </div>
       {posts.length ? (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

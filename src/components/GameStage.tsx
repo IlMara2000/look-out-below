@@ -43,8 +43,8 @@ export function GameStage({ character, best, autostart }: { character: Character
 
   const onEvent = useCallback((e: GameEvent) => {
     if (e.type === 'hit') {
-      setAnnounce(e.hats > 0 ? `Bonk. ${e.hats} ${e.hats === 1 ? 'hat' : 'hats'} left.` : 'Bonk. No hats left.')
-      setFlash('bonk!')
+      setAnnounce(e.hats > 0 ? `Hit. ${e.hats} ${e.hats === 1 ? 'hat' : 'hats'} left.` : 'Hit. No hats left.')
+      setFlash('-1 hat')
     } else if (e.type === 'catch') {
       setFlash(`+${e.points}`)
     } else if (e.type === 'over') {
@@ -52,7 +52,7 @@ export function GameStage({ character, best, autostart }: { character: Character
       const r = recordRun({ score: e.score, dodged: e.dodged, caught: e.caught, character: g ? characterRef.current.id : 'pip' })
       setResult({ score: e.score, ...r })
       setPhase('over')
-      setAnnounce(`Run over. Score ${e.score}.${r.isBest ? ' New best.' : ''}`)
+      setAnnounce(`Run over. Depth ${e.score}.${r.isBest ? ' New best.' : ''}`)
     }
   }, [])
   const characterRef = useRef(character)
@@ -269,7 +269,7 @@ export function GameStage({ character, best, autostart }: { character: Character
           onPointerUp={onPointer}
           onPointerCancel={onPointer}
         >
-          <canvas ref={canvasRef} className="block h-full w-full" role="img" aria-label="Game: a street where things fall from the sky. Move your character left and right to dodge their shadows." />
+          <canvas ref={canvasRef} className="block h-full w-full" role="img" aria-label="Game area: move left and right to dodge falling objects. Catch buttons for ten points." />
           {flash && (
             <span aria-hidden="true" className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 animate-pop font-display text-[2.5rem] leading-none font-black">
               {flash}
@@ -278,7 +278,7 @@ export function GameStage({ character, best, autostart }: { character: Character
           {phase === 'countdown' && (
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid place-items-center">
               <span key={count} className="animate-pop font-display text-[6rem] leading-none font-black drop-shadow-[0_4px_0_#f3f2ee]">
-                {count > 0 ? count : 'go'}
+                {count > 0 ? count : 'Go'}
               </span>
             </div>
           )}
@@ -293,7 +293,7 @@ export function GameStage({ character, best, autostart }: { character: Character
                       <Faller kind="coin" size={26} />
                     </div>
                     <h2 className="font-display text-[1.75rem] leading-none font-black sm:mt-2 sm:text-[2.25rem]">{play.ready}</h2>
-                    <p className="mt-1 hidden text-graphite sm:block">{play.readyBody}</p>
+                    <p className="mt-1 max-w-[19rem] text-[0.875rem] text-graphite sm:text-[1rem]">{play.readyBody}</p>
                     <Button ref={primaryRef} size="md" className="mt-3 sm:mt-4" onClick={start} icon={<Play className="size-4" strokeWidth={3} />}>
                       {play.start}
                     </Button>
@@ -302,7 +302,7 @@ export function GameStage({ character, best, autostart }: { character: Character
                 {phase === 'paused' && (
                   <>
                     <h2 className="font-display text-[1.75rem] leading-none font-black sm:text-[2.25rem]">{play.paused}</h2>
-                    <p className="mt-1 hidden text-graphite sm:block">{play.pausedBody}</p>
+                    <p className="mt-1 text-[0.875rem] text-graphite sm:text-[1rem]">{play.pausedBody}</p>
                     <div className="mt-3 flex gap-2 sm:mt-4">
                       <Button ref={primaryRef} onClick={resume} icon={<Play className="size-4" strokeWidth={3} />}>
                         {play.resume}

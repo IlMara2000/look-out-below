@@ -32,7 +32,7 @@ export function Footer() {
         <span>
           {brand.footerCredit}. {brand.releaseLine}.
         </span>
-        <span>No account, no tracking. Scores stay in your browser.</span>
+        <span>No account, no tracking. Progress stays in your browser.</span>
         </div>
       </Container>
     </footer>

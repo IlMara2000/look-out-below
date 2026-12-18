@@ -41,9 +41,9 @@ const CROWD: Spot[] = [
   [85, 91, 22, 'none', 'glasses', 'paper'],
   [63, 36, 22, 'cap', 'none', 'paper'],
   [64, 55, 24, 'none', 'none', 'smudge'],
-  [71, 90, 26, 'none', 'none', 'paper', 2],
+  [71, 90, 26, 'none', 'none', 'paper'],
   [70, 46, 24, 'none', 'bag', 'ink'],
-  [72, 66, 30, 'beanie', 'scarf', 'paper', 5],
+  [72, 66, 30, 'beanie', 'scarf', 'paper'],
   [77, 84, 26, 'none', 'none', 'paper'],
   [80, 55, 26, 'none', 'none', 'paper'],
   [82, 73, 26, 'bow', 'none', 'butter'],
@@ -74,7 +74,7 @@ function TitleScreen() {
   const save = useSave()
   return (
     <Container className="max-w-[1320px]">
-      <Frame className="min-h-[640px] md:h-[calc(100svh-104px)] md:max-h-[860px] md:min-h-[700px]">
+      <Frame className="min-h-[640px] md:h-[calc(100svh-104px)] md:max-h-[860px] md:min-h-[590px]">
         {/* The falling piano and its growing shadow. */}
         <div aria-hidden="true" className="pointer-events-none absolute top-[38%] right-[2%] h-[8%] w-[44%] animate-shadow-pulse rounded-[50%] bg-[radial-gradient(closest-side,rgb(17_17_17/0.2),rgb(17_17_17/0.12)_70%,transparent)] md:top-[60%] md:right-[7%] md:w-[27%]" />
         <img
@@ -86,9 +86,9 @@ function TitleScreen() {
         />
         <Crowd spots={CROWD} className="hidden md:block" />
         <Crowd spots={MOBILE_CROWD} className="md:hidden" />
-        <div className="relative z-10 flex h-full min-h-[inherit] flex-col items-center justify-center px-4 pt-24 pb-40 text-center md:pt-6 md:pb-16">
-          <Wordmark className="text-[6.4rem] sm:text-[8.5rem] md:text-[10.5rem] lg:text-[12rem]" />
-          <p className="mt-7 max-w-[34rem] text-[1.0625rem] leading-snug font-semibold text-ink-2 md:text-[1.25rem]">{brand.tagline}</p>
+        <div className="relative z-10 flex h-full min-h-[inherit] flex-col items-center justify-center px-4 pt-24 pb-40 text-center md:pt-4 md:pb-12">
+          <Wordmark className="text-[6.4rem] sm:text-[8.5rem] md:text-[8.5rem] lg:text-[9rem] xl:text-[10rem]" />
+          <p className="mt-7 max-w-[40rem] text-balance text-[1.0625rem] leading-snug font-semibold text-ink-2 md:text-[1.25rem]">{brand.tagline}</p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
             <ButtonLink to="/play?start=1" size="lg">
               {home.start}

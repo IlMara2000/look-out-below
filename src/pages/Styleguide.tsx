@@ -22,7 +22,7 @@ const SWATCHES = [
   ['ink', '#111111', 'Lines, text, primary buttons'],
   ['ink-2', '#2b2a28', 'Body text'],
   ['graphite', '#5f5e5a', 'Secondary text (AA on paper)'],
-  ['pencil', '#8d8b85', 'Placeholders, dashed lines (non-text)'],
+  ['pencil', '#74726d', 'Placeholders, dashed lines (AA on card)'],
   ['smudge', '#d6d4ce', 'Grey fill'],
   ['shadow', '#c9c7c0', 'Ground shadows'],
   ['butter', '#f1e7a6', 'The one yellow: fills only'],

@@ -39,29 +39,29 @@ export function Play() {
             </div>
           </Card>
           <Card className="p-5">
-            <h2 className="font-display text-[1.5rem] leading-none font-black">Courier's log</h2>
+            <h2 className="font-display text-[1.5rem] leading-none font-black">Run log</h2>
             <dl className="mt-3 flex flex-col divide-y-2 divide-ink/10">
               <div className="flex items-center justify-between py-2">
                 <dt className="text-[0.875rem] font-extrabold text-graphite">{play.best}</dt>
                 <dd className="font-display text-[1.5rem] leading-none font-black tabular-nums">{save.best}</dd>
               </div>
               <div className="flex items-center justify-between py-2">
-                <dt className="text-[0.875rem] font-extrabold text-graphite">Archive fragments</dt>
+                <dt className="text-[0.875rem] font-extrabold text-graphite">Buttons caught</dt>
                 <dd className="font-display text-[1.5rem] leading-none font-black tabular-nums">{save.fragments}</dd>
               </div>
               <div className="flex items-center justify-between py-2">
-                <dt className="text-[0.875rem] font-extrabold text-graphite">Descents</dt>
+                <dt className="text-[0.875rem] font-extrabold text-graphite">Runs played</dt>
                 <dd className="font-display text-[1.5rem] leading-none font-black tabular-nums">{save.plays}</dd>
               </div>
             </dl>
-            <p className="mt-3 text-[0.8125rem] text-graphite">Saved in this browser. No account needed.</p>
+            <p className="mt-3 text-[0.8125rem] text-graphite">Progress is saved in this browser. No account needed.</p>
           </Card>
           <Card className="p-5">
             <h2 className="font-display text-[1.5rem] leading-none font-black">Controls</h2>
             <p className="mt-3 flex flex-wrap items-center gap-1.5 text-[0.9375rem] text-ink-2">
               <Kbd>←</Kbd>
               <Kbd>→</Kbd> or <Kbd>A</Kbd>
-              <Kbd>D</Kbd> move, <Kbd>Space</Kbd> pause
+              <Kbd>D</Kbd> move, <Kbd>Space</Kbd> or <Kbd>P</Kbd> pause
             </p>
             <p className="mt-2 text-[0.875rem] text-graphite">{play.controlsTouch}</p>
             <ul className="mt-4 grid grid-cols-5 gap-1" aria-label="What falls">
@@ -101,10 +101,10 @@ export function Play() {
           </Card>
         </aside>
       </div>
-      <Modal open={confirm} onClose={() => setConfirm(false)} title="Clear scores?" description="Your best score and recent runs are removed from this browser. Unlocked characters lock again.">
+      <Modal open={confirm} onClose={() => setConfirm(false)} title="Clear saved progress?" description="This removes your best depth, recent runs and unlocked characters from this browser.">
         <div className="mt-6 flex flex-wrap justify-end gap-3">
           <Button variant="paper" onClick={() => setConfirm(false)} data-autofocus>
-            Keep them
+            Keep progress
           </Button>
           <Button
             variant="danger"

@@ -54,7 +54,7 @@ function KeyRequest() {
         setErrors(data.fields ?? {})
         setFocusTick((n) => n + 1)
         setStatus('error')
-        setMessage(data.error ?? 'Something went wrong.')
+        setMessage(data.error ?? 'Could not send the request. Try again.')
         return
       }
       setStatus('done')
@@ -122,21 +122,6 @@ export function Press() {
               ))}
             </dl>
           </Card>
-          <Card className="p-6">
-            <h2 className="font-display text-[1.75rem] leading-none font-black">{press.contactTitle}</h2>
-            <dl className="mt-3 flex flex-col gap-2">
-              {press.contact.map((c) => (
-                <div key={c.k}>
-                  <dt className="text-[0.8125rem] font-extrabold text-graphite">{c.k}</dt>
-                  <dd>
-                    <a className="ink-link font-bold" href={`mailto:${c.v}`}>
-                      {c.v}
-                    </a>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Card>
         </aside>
         <div className="flex min-w-0 flex-col gap-16">
           <section>
@@ -187,19 +172,6 @@ export function Press() {
               <div className="grid place-items-center rounded-[var(--radius-lg)] border-[3px] border-ink bg-ink px-6 py-10 text-center [--eye-ink:#fff] [--eye-white:var(--color-ink)]">
                 <Wordmark as="div" follow={false} className="text-[4.5rem] text-white" />
               </div>
-            </div>
-          </section>
-
-          <section>
-            <SectionTitle>{press.quotesTitle}</SectionTitle>
-            <p className="mt-3 text-graphite">{press.quotesNote}</p>
-            <div className="mt-6 grid gap-6 md:grid-cols-2">
-              {press.quotes.map((q) => (
-                <figure key={q.source} className="rounded-[var(--radius-lg)] border-2 border-dashed border-pencil p-6">
-                  <blockquote className="font-display text-[1.75rem] leading-[1.05] font-black text-graphite">“{q.quote}”</blockquote>
-                  <figcaption className="mt-3 text-[0.875rem] font-extrabold text-graphite">{q.source}</figcaption>
-                </figure>
-              ))}
             </div>
           </section>
 

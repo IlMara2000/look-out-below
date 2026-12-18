@@ -95,8 +95,8 @@ export function Characters() {
           ))}
         </ul>
       ) : (
-        <EmptyState title="All out of the crowd" action={<ButtonLink to="/play">{copy.emptyCta}</ButtonLink>}>
-          {filter === 'locked' ? 'Every character is unlocked. The sky is running out of surprises.' : copy.empty}
+        <EmptyState title="No characters here" action={<ButtonLink to="/play">{copy.emptyCta}</ButtonLink>}>
+          {filter === 'locked' ? 'Every character is unlocked.' : copy.empty}
         </EmptyState>
       )}
 
